@@ -1,0 +1,67 @@
+[
+  {
+    "id": "job-001",
+    "company": "A기업",
+    "title": "AX Strategy Consultant",
+    "region": "서울",
+    "min_experience": 8,
+    "employment_type": "경력직",
+    "skills": ["AI", "AX 전략", "컨설팅", "프로젝트 관리"],
+    "keywords": ["AX", "AI Consultant", "컨설팅", "AI 전략"],
+    "description": "기업의 AI 전환 전략 수립 및 실행",
+    "source_url": null,
+    "is_mock": true
+  },
+  {
+    "id": "job-002",
+    "company": "B기업",
+    "title": "AI Product Manager",
+    "region": "서울",
+    "min_experience": 5,
+    "employment_type": "경력직",
+    "skills": ["AI Agent", "서비스 기획", "PM", "LLM"],
+    "keywords": ["AI PM", "AI Product", "서비스 기획", "PO"],
+    "description": "AI 기반 신규 서비스 기획 및 개발",
+    "source_url": null,
+    "is_mock": true
+  },
+  {
+    "id": "job-003",
+    "company": "C기업",
+    "title": "Technical Program Manager",
+    "region": "서울",
+    "min_experience": 10,
+    "employment_type": "경력직",
+    "skills": ["Cloud", "DevOps", "PMP", "프로젝트 관리"],
+    "keywords": ["TPM", "PM", "Cloud", "프로젝트 관리"],
+    "description": "클라우드 및 기술 프로젝트 관리",
+    "source_url": null,
+    "is_mock": true
+  },
+  {
+    "id": "job-004",
+    "company": "D기업",
+    "title": "AI Service Planner",
+    "region": "경기",
+    "min_experience": 3,
+    "employment_type": "경력직",
+    "skills": ["AI", "UX", "서비스 기획", "데이터 분석"],
+    "keywords": ["AI", "서비스 기획", "AI PM"],
+    "description": "사용자 중심 AI 서비스 기획",
+    "source_url": null,
+    "is_mock": true
+  },
+  {
+    "id": "job-005",
+    "company": "E기업",
+    "title": "Frontend Developer",
+    "region": "부산",
+    "min_experience": 0,
+    "employment_type": "신입",
+    "skills": ["React", "TypeScript", "JavaScript"],
+    "keywords": ["Frontend", "개발자", "React"],
+    "description": "웹 프론트엔드 서비스 개발",
+    "source_url": null,
+    "is_mock": true
+  }
+]
