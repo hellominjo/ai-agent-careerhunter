@@ -5,3 +5,4 @@ python-dotenv
 httpx
 openai
 supabase
+mcp>=1.12,<2

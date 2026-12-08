@@ -31,7 +31,20 @@ from schemas.coaching import (
     CoachingRefineResponse
 )
 
-app = FastAPI(title="Career Hunter API")
+from contextlib import asynccontextmanager
+from mcp_server import mcp
+
+# MCP Session Manager
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with mcp.session_manager.run():
+        yield
+
+
+app = FastAPI(
+    title="Career Hunter API",
+    lifespan=lifespan
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -189,17 +202,6 @@ def auth_me(
         "has_profile": db_has_profile(user_id)
     }
 
-# 프로필 등록 및 수정 API
-@app.post("/api/profile")
-def save_profile(
-    profile: CareerProfile,
-    user_id: str = Depends(get_current_user)
-):
-
-    return db_save_profile(
-        user_id,
-        profile
-    )
 
 # 프로필 조회 API
 @app.get("/api/profile")
@@ -217,3 +219,6 @@ def get_profile(
         )
 
     return profile
+
+# MCP Streamable HTTP Endpoint
+app.mount("/mcp", mcp.streamable_http_app())
