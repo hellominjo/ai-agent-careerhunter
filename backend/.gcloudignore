@@ -1,0 +1,41 @@
+# Git
+.gcloudignore
+.git/
+.gitignore
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual Environment
+.venv/
+venv/
+
+# Test
+test/
+tests/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Database Schema
+sql/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

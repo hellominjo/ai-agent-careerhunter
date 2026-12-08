@@ -101,8 +101,9 @@ export default function SignupPage() {
 
       <div className="login-card">
 
-        <h1 className="login-header">
-          
+
+      <Link href="/">
+        <h1 className="login-header">          
           <img
             src="/icon.svg"
             alt=""
@@ -111,7 +112,7 @@ export default function SignupPage() {
           />
           <span>Career Hunter</span>
         </h1>
-
+      </Link> 
 
         <h1>회원가입</h1>
 

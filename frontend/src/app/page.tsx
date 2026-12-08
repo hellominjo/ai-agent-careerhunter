@@ -17,8 +17,6 @@ import {
 
 import type { CareerProfile } from "@/types/career";
 
-import Link from "next/link";
-
 
 export default function Home() {
 
@@ -27,8 +25,8 @@ export default function Home() {
   const { user, loading, signOut } = useAuth();
 
   const [checking, setChecking] = useState(true);
-  const [editing, setEditing] = useState(false);
 
+  const [editing, setEditing] = useState(false);
   const [profile, setProfile] =
     useState<CareerProfile | null>(null);
 
@@ -186,145 +184,148 @@ export default function Home() {
     );
   }
 
-  if (profileOwner !== user.id) {
-    return (
-      <main className="auth-loading">
+// 사용자 정보 확인
+if (profileOwner !== user.id) {
+  return (
+    <main className="career-home">
+      <Header />
+      <div className="auth-loading">
         사용자 정보를 확인하고 있습니다...
-      </main>
-    );
-  }
+      </div>
+    </main>
+  );
+}
 
   // 신규 사용자
   if (!profile) {
-
     return (
       <main>
+        <Header />
         <ProfileForm />
       </main>
     );
 
   }
 
-  // 기존 회원 프로필 수정
-  if (editing && profile) {
-    return (
-      <main>
-        <ProfileForm
-          mode="edit"
-          defaultProfile={profile}
-          onSaved={(updatedProfile) => {
-            setProfile(updatedProfile);
-            setEditing(false);
-          }}
-          onCancel={() => {
-            setEditing(false);
-          }}
-        />
-      </main>
-    );
-  }
+  // // 기존 회원 프로필 수정
+  // if (editing && profile) {
+  //   return (
+  //     <main>
+  //       <Header />
+  //       <ProfileForm
+  //         mode="edit"
+  //         defaultProfile={profile}
+  //         onSaved={(updatedProfile) => {
+  //           setProfile(updatedProfile);
+  //           setEditing(false);
+  //         }}
+  //         onCancel={() => {
+  //           setEditing(false);
+  //         }}
+  //       />
+  //     </main>
+  //   );
+  // }
 
-  // 기존 사용자
-  return (
+ // 기존 사용자
+return (
+  <main className="career-home">
 
-    <main className="career-home">
- 
-      <Header />
-      {/* <header className="career-header">
+    <Header />
 
-        <Link href="/" className="career-brand">
-          <img
-            src="/icon.svg"
-            alt=""
-            width={32}
-            height={32}
+    <section className="career-welcome">
+      <h2>다시 만나서 반가워요!</h2>
+      <p>당신의 다음 커리어를 찾아보세요.</p>
+    </section>
+
+    <section className="career-profile-card">
+
+      <div className="career-profile-header">
+        <h3>나의 Career Profile</h3>
+
+        {!editing && (
+          <button
+            type="button"
+            className="profile-edit-button"
+            onClick={() => setEditing(true)}
+          >
+            <Pencil size={14} />
+            수정
+          </button>
+        )}
+    
+      </div>
+
+      {editing ? (
+
+        <div className="career-profile-inline-edit">
+
+          <ProfileForm
+            mode="edit"
+            defaultProfile={profile}
+            onSaved={(updatedProfile) => {
+
+              setProfile(updatedProfile);
+
+              sessionStorage.setItem(
+                "career_profile",
+                JSON.stringify(updatedProfile)
+              );
+
+              sessionStorage.removeItem(
+                "career_match_result"
+              );
+
+              sessionStorage.removeItem(
+                "selected_job"
+              );
+
+              setEditing(false);
+            }}
+            onCancel={() => {
+              setEditing(false);
+            }}
           />
-          <span>Career Hunter</span>
-        </Link>
-
-        <div className="career-header-actions">
-
-          <button
-            type="button"
-            className="mypage-button"
-            onClick={() => router.push("/mypage")}
-          >
-            마이페이지
-          </button>
-
-          <span className="header-separator" />
-
-          <button
-            type="button"
-            className="logout-button"
-            onClick={handleLogout}
-          >
-            로그아웃
-          </button>
 
         </div>
 
-      </header> */}
+      ) : (
 
-      <section className="career-welcome">
+        <>
+          <dl>
+            <dt>희망 직무</dt>
+            <dd>{profile.target_role}</dd>
 
-        <h2>다시 만나서 반가워요!</h2>
+            <dt>고용 형태</dt>
+            <dd>{profile.employment_type}</dd>
 
-        <p>
-          당신의 다음 커리어를 찾아보세요.
-        </p>
+            <dt>경력</dt>
+            <dd>{profile.experience}</dd>
 
-      </section>
+            <dt>희망 근무 지역</dt>
+            <dd>{profile.region}</dd>
 
-      <section className="career-profile-card">
+            <dt>희망 연봉</dt>
+            <dd>
+              {profile.expected_salary || "미입력"}
+            </dd>
+          </dl>
 
-          <div className="career-profile-header">
+          <button
+            type="button"
+            className="career-search-button"
+            onClick={() => router.push("/results")}
+          >
+            <Search size={20} />
+            맞춤 채용공고 찾기
+          </button>
+        </>
 
-            <h3>나의 Career Profile</h3>
+      )}
 
-            <button
-              type="button"
-              className="profile-edit-button"
-              onClick={() => setEditing(true)}
-            >
-              <Pencil size={14} />
-              수정
-            </button>
+    </section>
 
-          </div>
-
-        <dl>
-
-          <dt>희망 직무</dt>
-          <dd>{profile.target_role}</dd>
-
-          <dt>고용 형태</dt>
-          <dd>{profile.employment_type}</dd>
-
-          <dt>경력</dt>
-          <dd>{profile.experience}</dd>
-
-          <dt>희망 근무 지역</dt>
-          <dd>{profile.region}</dd>
-
-          <dt>희망 연봉</dt>
-          <dd>{profile.expected_salary || "미입력"}</dd>
-
-        </dl>
-
-        <button
-          type="button"
-          className="career-search-button"
-          onClick={() => router.push("/results")}
-        >
-          <Search size={20} />
-          맞춤 채용공고 찾기
-        </button>
-
-      </section>
-
-    </main>
-
+  </main>
   );
 
 }

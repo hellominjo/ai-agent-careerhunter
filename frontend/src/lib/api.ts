@@ -46,10 +46,19 @@ export async function getCurrentUser(
     }
   );
 
-  if (!response.ok) {
-    throw new Error("사용자 정보를 확인할 수 없습니다.");
-  }
+ if (!response.ok) {
+  const detail = await response.text();
 
+  console.error("getCurrentUser API Error:", {
+    status: response.status,
+    statusText: response.statusText,
+    detail,
+  });
+
+  throw new Error(
+    `사용자 정보를 확인할 수 없습니다. (${response.status})`
+  );
+}
   return response.json();
 }
 

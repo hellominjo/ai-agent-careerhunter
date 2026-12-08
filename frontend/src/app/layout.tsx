@@ -18,9 +18,25 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Career Hunter | AI 헤드헌터",
   description: "당신에게 맞는 기회, 먼저 찾아드립니다.",
+
+  manifest: "/manifest.json",
+
   icons: {
     icon: "/icon.svg",
-    shortcut: "/icon.svg",
+    shortcut: "/favicon.ico",
+    apple: [
+      {
+        url: "/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
+
+  appleWebApp: {
+    capable: true,
+    title: "Career Hunter",
+    statusBarStyle: "default",
   },
 };
 

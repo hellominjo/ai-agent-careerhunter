@@ -147,13 +147,13 @@ const handleSubmit = async (
       {/* Title */}
       <div className="profile-intro">
 
-        <span className="profile-eyebrow">
-          {isEdit ? "MY CAREER PROFILE" : "YOUR AI HEADHUNTER"}
-        </span>
+        {!isEdit ? <><span className="profile-eyebrow">
+          YOUR AI HEADHUNTER
+        </span></> : ""}
 
         <h1>
           {isEdit ? (
-            "나의 Career Profile 수정"
+            ""
           ) : (
             <>
               당신에게 맞는 기회,

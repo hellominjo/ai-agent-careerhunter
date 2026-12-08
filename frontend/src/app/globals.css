@@ -254,10 +254,6 @@ textarea {
 /* Mobile */
 
 @media (max-width: 600px) {
-  .profile-container {
-    padding: 32px 20px;
-  }
-
   .profile-intro h1 {
     font-size: 28px;
   }
@@ -1473,7 +1469,7 @@ textarea {
 
 .career-profile-card button {
   width: 100%;
-  padding: 14px;
+  padding: 13px;
   border-radius: 8px;
   background: #172b49;
   color: #ffffff;
@@ -1514,14 +1510,64 @@ textarea {
 /* 프로필 저장 및 취소 */
 .profile-actions {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: 12px;
   width: 100%;
+  margin-top: 24px;
 }
 
-.profile-actions .profile-submit {
-  flex: 1;
+.profile-actions > button {
+  width: auto;
   min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* 취소 버튼 */
+.profile-actions > .profile-cancel {
+  flex: 3 1 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.profile-actions:hover {
+  background: #f8fafc;
+}
+
+.profile-cancel:hover {
+  background: #f8fafc;
+}
+
+/* 저장 버튼 */
+.profile-actions > button[type="submit"] {
+  flex: 7 1 0;
+  border: none;
+  border-radius: 8px;
+  background: #162841;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-actions > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-actions > .profile-submit {
+  transition: var(--primary) 0.2s ease;
+}
+
+.profile-actions > .profile-submit:hover:not(:disabled) {
+  background-color: var(--primary);
 }
 
 .profile-cancel {
@@ -2131,4 +2177,79 @@ textarea {
   border-radius: 10%;
   margin-bottom: 10px;
   margin-left: 10px;
+}
+
+/* 모바일 입력 필드 자동 확대 방지 */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* 마이페이지 */
+
+.mypage-coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 65vh;
+  padding: 24px;
+  gap: 24px;
+  text-align: center;
+}
+
+.mypage-coming-soon h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #162841;
+}
+
+.mypage-home-button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #162841;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.mypage-home-button:hover {
+  background: #223b5c;
+}
+
+/* 적합도 도넛 크기 */
+
+@media (max-width: 480px) {
+  .match-donut-inner {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .match-donut {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+  }
+
+  .match-donut-inner {
+    width: 64px;
+    height: 64px;
+  }
+
+  .match-donut-inner strong {
+    font-size: 20px;
+  }
+
+  .match-donut-inner span {
+    font-size: 10px;
+  }
 }

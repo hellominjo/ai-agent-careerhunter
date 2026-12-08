@@ -48,3 +48,6 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
+
+# Cloud Run Configuration
+cloudrun-env.yaml

@@ -82,6 +82,7 @@ export default function LoginPage() {
 
       <div className="login-card">
 
+      <Link href="/">
        <h1 className="login-brand">
           <img
             src="/icon.svg"
@@ -91,6 +92,7 @@ export default function LoginPage() {
           />
           <span>Career Hunter</span>
         </h1>
+      </Link>
 
         <p>당신의 다음 커리어를 함께 찾습니다.</p>
 

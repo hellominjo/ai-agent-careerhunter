@@ -29,7 +29,7 @@ export default function Header() {
         <span>Career Hunter</span>
       </Link>
 
-      {!loading && (
+     {(user || !loading) && (
         <div className="career-header-actions">
 
           {user ? (
