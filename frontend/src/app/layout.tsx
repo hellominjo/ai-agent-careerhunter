@@ -22,11 +22,11 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
 
   icons: {
-    icon: "/icon.svg",
-    shortcut: "/favicon.ico",
+    icon: "/images/icon.svg",
+    shortcut: "/images/favicon.ico",
     apple: [
       {
-        url: "/apple-touch-icon.png",
+        url: "/images/apple-touch-icon.png",
         sizes: "180x180",
         type: "image/png",
       },

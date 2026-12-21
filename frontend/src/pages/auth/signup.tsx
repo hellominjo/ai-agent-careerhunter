@@ -105,7 +105,7 @@ export default function SignupPage() {
       <Link href="/">
         <h1 className="login-header">          
           <img
-            src="/icon.svg"
+            src="/images/icon.svg"
             alt=""
             width={32}
             height={32}

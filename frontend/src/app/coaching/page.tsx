@@ -8,7 +8,9 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
+
 import ApplyCoach from "@/components/ApplyCoach";
+import Header from "@/components/Header";
 
 import type {
   CareerProfile,
@@ -76,6 +78,9 @@ export default function CoachingPage() {
     return (
 
       <main className="coaching-page">
+ 
+        {/* 신규 헤더 영역 */} 
+        <Header />
 
         <div className="results-loading">
 

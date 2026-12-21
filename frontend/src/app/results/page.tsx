@@ -7,6 +7,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { Bookmark, AlertCircle, RefreshCw  } from "lucide-react";
 
 import Link from "next/link";
+import Header from "@/components/Header";
 
 import {
   ArrowLeft,
@@ -20,7 +21,17 @@ import type {
 } from "@/types/career";
 
 import { matchJobs } from "@/lib/api";
+
 import JobBriefing from "@/components/JobBriefing";
+
+type CachedMatchResult = {
+  profileKey: string;
+  userId: string;
+  result: JobMatchResponse;
+  savedAt: string;
+};
+
+const CACHE_KEY = "career_match_result";
 
 export default function ResultsPage() {
 
@@ -36,95 +47,176 @@ export default function ResultsPage() {
   const [error, setError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
 
-  useEffect(() => {
+ useEffect(() => {
 
-    const controller = new AbortController();
+  if (authLoading) return;
 
-    const loadResults = async () => {
+  const controller = new AbortController();
 
-      setLoading(true);
-      setError("");
+  const loadResults = async () => {
 
-      try {
+    setLoading(true);
+    setError("");
 
-        const savedProfile =
-          sessionStorage.getItem("career_profile");
+    try {
 
-        if (!savedProfile) {
-          router.replace("/");
-          return;
+      const savedProfile =
+        sessionStorage.getItem("career_profile");
+
+      if (!savedProfile) {
+        router.replace("/");
+        return;
+      }
+
+      const profile: CareerProfile =
+        JSON.parse(savedProfile);
+
+      const profileKey = JSON.stringify(profile);
+      const userId = user?.id ?? "guest";
+
+
+      // 1. 기존 채용 브리핑 결과 확인
+      const cachedResult =
+        sessionStorage.getItem(CACHE_KEY);
+
+      if (cachedResult) {
+
+        try {
+
+          const cached: CachedMatchResult =
+            JSON.parse(cachedResult);
+
+          if (
+            cached.profileKey === profileKey &&
+            cached.userId === userId &&
+            cached.result
+          ) {
+
+            console.log(
+              "[CareerHunter] 기존 브리핑 결과 복원"
+            );
+
+            setResult(cached.result);
+
+            return;
+
+          }
+
+        } catch (cacheError) {
+
+          console.warn(
+            "[CareerHunter] 캐시 복원 실패",
+            cacheError
+          );
+
         }
 
-        const profile: CareerProfile =
-          JSON.parse(savedProfile);
+        sessionStorage.removeItem(CACHE_KEY);
 
-        const data = await matchJobs(
-          profile,
-          controller.signal
-        );
+      }
 
-        if (!controller.signal.aborted) {
-          setResult(data);
-        }
 
-      } catch (err) {
+      // 2. 저장된 결과가 없으면 API 호출
+      console.log(
+        "[CareerHunter] 신규 채용공고 분석 요청"
+      );
 
-        if (controller.signal.aborted) return;
+      const data = await matchJobs(
+        profile,
+        controller.signal
+      );
 
-        console.error(err);
 
-        setError(
-          "채용공고를 분석하지 못했습니다. 다시 시도해 주세요."
-        );        
+      if (!controller.signal.aborted) {
 
-      } finally {
+        setResult(data);
 
-        if (!controller.signal.aborted) {
-          setLoading(false);
+
+        // 3. API 응답 결과 저장
+        const cache: CachedMatchResult = {
+          profileKey,
+          userId,
+          result: data,
+          savedAt: new Date().toISOString(),
+        };
+
+        try {
+
+          sessionStorage.setItem(
+            CACHE_KEY,
+            JSON.stringify(cache)
+          );
+
+          console.log(
+            "[CareerHunter] 브리핑 결과 저장 완료"
+          );
+
+        } catch (cacheError) {
+
+          console.warn(
+            "[CareerHunter] 결과 저장 실패",
+            cacheError
+          );
+
         }
 
       }
-    };
 
-    loadResults();
+    } catch (err) {
 
-    return () => controller.abort();
+      if (controller.signal.aborted) return;
 
-  }, [router, refreshKey]);
+      console.error(err);
+
+      setError(
+        "채용공고를 분석하지 못했습니다. 다시 시도해 주세요."
+      );
+
+    } finally {
+
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
+
+    }
+
+  };
+
+  loadResults();
+
+  return () => controller.abort();
+
+}, [router, refreshKey, authLoading, user?.id]);
 
 
   const handleRefresh = () => {
+
+    sessionStorage.removeItem(CACHE_KEY);
+
+    setResult(null);
+
     setRefreshKey((prev) => prev + 1);
+
   };
 
-
   const handleCoach = (job: JobMatch) => {
+
+    console.log("Selected Job:", job);
 
     sessionStorage.setItem(
       "selected_job",
       JSON.stringify(job)
     );
 
-    router.push("/coaching");
-  };
+    router.push(`/coaching/${job.id}`);
 
+  };
 
   return (
     <main className="career-results">
 
-    {/* 신규 헤더 영역 */} 
-    <header className="career-header">
-      <Link href="/" className="career-brand">
-        <img
-          src="/icon.svg"
-          alt=""
-          width={32}
-          height={32}
-        />
-        <span>Career Hunter</span>
-      </Link>
-    </header>
-
+      {/* 신규 헤더 영역 */} 
+      <Header />
 
       <button
         type="button"

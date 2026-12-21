@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Career Hunter 서비스 블루프린트</title>
+<meta name="claude:search" content="AI 헤드헌터 서비스 Career Hunter의 제품 블루프린트. 배경, 벤치마크, 문제 정의, 페르소나, 가설, 사용자 여정, 핵심 기능, 아키텍처, 검증 지표를 차례로 읽고, 프로필 입력부터 맞춤 공고, 직무 분석, 자소서 코칭, 알림 신청까지 이어지는 프로토타입을 직접 눌러 본다. 블루와 옐로를 쓴 카드형 기획서. Product blueprint, service planning, job matching agent.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light;--blue:#315dc5;--deep:#23479f;--navy:#14243e;--ink:#172438;--muted:#5f6d82;--line:#dfe5ee;--soft:#eef2fb;--tint:#f6f8fc;--yl:#f9d96b;--radius:20px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:var(--deep);text-underline-offset:3px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #8aa6ee;outline-offset:3px}img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:auto;padding:0 34px}
+.small{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none}.btn:hover{background:var(--deep)}.btn.ghost{background:#fff;color:var(--blue);border:1px solid #c5d2f0}.btn.ghost:hover{border-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:#fffffff5;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topline{max-width:1200px;margin:auto;padding:12px 34px 6px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-size:20px;font-weight:800;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}.logo svg{flex:none}
+.topline small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+.bp-nav{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 26px 8px}
+.bp-group{position:relative}.bp-trigger,.bp-direct{display:flex;align-items:center;gap:9px;border:0;background:none;color:#4f5d74;font-size:14px;font-weight:700;padding:9px 12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.bp-trigger:hover,.bp-trigger[aria-expanded=true],.bp-trigger.is-current,.bp-direct.active,.bp-direct:hover{color:var(--blue)}
+.bp-chevron{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-4px}.bp-trigger[aria-expanded=true] .bp-chevron{transform:rotate(225deg);margin-top:3px}
+.bp-menu{position:absolute;top:calc(100% + 5px);left:0;min-width:210px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px #17243820;z-index:25}.bp-menu[hidden]{display:none!important}
+.bp-menu a{display:block;font-size:14px;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none}.bp-menu a:hover,.bp-menu a[aria-current=location]{background:var(--soft);color:var(--blue);font-weight:700}
+.bp-toggle{display:none}
+@media(max-width:760px){.topline{padding:10px 16px 6px}.topline small{font-size:11px;text-align:right}.bp-toggle{display:flex;align-items:center;gap:8px;margin:0 16px 9px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:7px 12px;font-size:14px;font-weight:700}.bp-nav{display:none;padding:8px 16px 16px;max-height:65vh;overflow-y:auto;flex-direction:column;align-items:stretch;gap:4px}.bp-nav.is-open{display:flex}.bp-trigger,.bp-direct{width:100%;justify-content:space-between}.bp-menu{position:static;box-shadow:none;margin:4px 0 6px 12px;min-width:0}}
+</style>
+<header class="top"><div class="topline"><a class="logo" href="#cover"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#315dc5"/><path d="M27.6 13.4A10 10 0 1 0 27.6 26.6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="29.5" cy="20" r="3" fill="#f9d96b"/></svg>Career Hunter</a><small>PRODUCT BLUEPRINT / AI AGENT</small></div>
+<button class="bp-toggle" type="button" aria-expanded="false" aria-controls="bp-nav">☰ <span>목차</span></button>
+<nav class="bp-nav" id="bp-nav" aria-label="목차">
+<div class="bp-group"><button type="button" class="bp-trigger" aria-expanded="false" aria-controls="m0">Discovery<span class="bp-chevron" aria-hidden="true"></span></button><div class="bp-menu" id="m0" hidden><a href="#s01">01 Background</a><a href="#market">01.1 Benchmark</a></div></div>
+<div class="bp-group"><button type="button" class="bp-trigger" aria-expanded="false" aria-controls="m1">Research<span class="bp-chevron" aria-hidden="true"></span></button><div class="bp-menu" id="m1" hidden><a href="#s02">02 Problem</a><a href="#s03">03 Persona</a><a href="#s04">04 Pain Points</a></div></div>
+<div class="bp-group"><button type="button" class="bp-trigger" aria-expanded="false" aria-controls="m2">Strategy<span class="bp-chevron" aria-hidden="true"></span></button><div class="bp-menu" id="m2" hidden><a href="#s05">05 Hypothesis</a><a href="#s06">06 Value Proposition</a></div></div>
+<div class="bp-group"><button type="button" class="bp-trigger" aria-expanded="false" aria-controls="m3">UX Design<span class="bp-chevron" aria-hidden="true"></span></button><div class="bp-menu" id="m3" hidden><a href="#s07">07 User Journey</a><a href="#s08">08 Onboarding</a><a href="#s10">10 Scenario</a></div></div>
+<div class="bp-group"><button type="button" class="bp-trigger" aria-expanded="false" aria-controls="m4">Development<span class="bp-chevron" aria-hidden="true"></span></button><div class="bp-menu" id="m4" hidden><a href="#s09">09 Core Features</a><a href="#architecture">09.1 Architecture</a><a href="#s11">11 Prototype</a></div></div>
+<a class="bp-direct" href="#s12">Validation</a>
+<div class="bp-group"><button type="button" class="bp-trigger" aria-expanded="false" aria-controls="m5">Docs<span class="bp-chevron" aria-hidden="true"></span></button>
+  <div class="bp-menu" id="m5" hidden>
+    <a href="/docs/prd" target="_blank">PRD</a>
+    <a href="/docs/architecture" target="_blank">Architecture</a>
+    <a href="/docs/validation" target="_blank">Validation</a>
+</div></div>
+</nav>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(138deg,#eef2fb 0%,#fff 52%,#dfe7fa 100%)}
+.hero svg.c{position:absolute;right:-180px;top:-120px;width:760px;height:auto;opacity:.11}
+.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:70px;padding-bottom:78px}
+.eyebrow,.kicker{display:flex;align-items:center;gap:9px;color:var(--blue);font-size:13px;font-weight:800;letter-spacing:.1em}.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--yl)}
+.hero h1{margin:14px 0 18px;font-size:clamp(46px,6.4vw,82px);line-height:1;letter-spacing:-.06em;color:var(--navy)}
+.hero h2{font-size:clamp(24px,3vw,38px);line-height:1.32;letter-spacing:-.045em;margin-bottom:12px}
+.hero p{color:var(--muted);font-size:17px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.chip{font-size:13px;font-weight:700;color:#41506a;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cover{position:relative}.shot{border:1px solid #d6dfef;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 22px 50px #14243e1c}.shot img{width:100%;height:auto}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:13px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.cap b{color:var(--blue)}
+.cover .back{position:absolute;width:58%;right:-26px;bottom:-46px;box-shadow:0 18px 40px #14243e28}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding-top:48px;padding-bottom:110px}.cover .back{display:none}.hero-grid{padding-bottom:56px}}
+</style>
+<main id="cover"><section class="hero"><svg class="c" viewBox="0 0 800 800" aria-hidden="true"><path d="M640 240A300 300 0 1 0 640 560" fill="none" stroke="#315dc5" stroke-width="120" stroke-linecap="round"/><circle cx="700" cy="400" r="64" fill="#f9d96b"/></svg>
+<div class="wrap hero-grid"><div><div class="eyebrow"><i></i>YOUR AI HEADHUNTER · PRODUCT BLUEPRINT</div><h1>Career Hunter.</h1><h2>당신에게 맞는 기회,<br>먼저 찾아드립니다.</h2><p>채용 탐색부터 직무 분석, 자기소개서 코칭, 신규 공고 알림까지. 경력직 이직 준비를 돕는 AI 헤드헌터 에이전트입니다.</p>
+<div class="chips"><span class="chip">Product Strategy</span><span class="chip">AI Agent</span><span class="chip">Job Matching</span><span class="chip">Cloud Deployment</span></div>
+<div class="go"><a class="btn" href="#s11">프로토타입 보기 ↗</a><a class="btn ghost" href="#s07">사용자 여정 보기</a></div></div>
+<figure class="cover" style="margin:0"><div class="shot"><img src="images/screen-start.png" width="845" height="582" alt="Career Hunter 시작 화면: 취업 유형, 희망 직무, 경력, 희망 근무 지역 입력"><div class="cap"><b>LIVE PRODUCT SCREEN</b><span>취업 유형 · 희망 직무 · 경력 · 근무 지역</span></div></div>
+<div class="shot back"><img src="images/screen-profile.png" width="922" height="625" alt="Career Hunter 재방문 화면: 저장된 Career Profile과 맞춤 채용공고 찾기 버튼"></div></figure></div></section>
+
+<style>
+.section{padding:84px 0;border-bottom:1px solid var(--line)}.section.tint{background:var(--tint)}
+.section h2{margin:8px 0 12px;font-size:clamp(28px,4vw,46px);line-height:1.2;letter-spacing:-.05em}.section h2 span{display:inline-block;margin-left:10px;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0}
+.lead{max-width:820px;margin:0 0 30px;color:var(--muted);font-size:17px}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 6px 24px #14243e08}.card h3{margin:10px 0 6px;font-size:19px;letter-spacing:-.03em}.card p{margin:6px 0;color:var(--muted);font-size:15px}.card p b{color:var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:var(--deep);border-radius:6px;padding:3px 8px}.tag.y{background:#fff;color:#ad8200}
+.callout{margin:24px 0 0;padding:20px 24px;border-left:4px solid var(--blue);border-radius:0 14px 14px 0;background:var(--soft);color:#24406f}.callout strong{display:block;margin-bottom:4px;font-size:19px;color:var(--navy)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+table{width:100%;min-width:640px;border-collapse:collapse;text-align:left;font-size:15px}th,td{padding:14px 17px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf1fa;color:#2d468a;font-weight:800}tr:last-child td{border-bottom:0}td:last-child{color:#2d468a}
+.sub{margin:36px 0 12px;font-size:22px;letter-spacing:-.03em}
+.map{padding:18px;background:#fff;border:1px solid var(--line);border-radius:18px}.map svg{display:block;width:100%;max-width:860px;height:auto;margin:auto}
+@media(max-width:860px){.wrap{padding:0 23px}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding:62px 0}}
+@media(max-width:560px){.wrap{padding:0 16px}.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}.card{padding:19px}.section h2 span{display:block;margin:6px 0 0}.section{padding:52px 0}.map{padding:6px}}
+.card ul {color: var(--muted);font-size: 15px; margin-left:0px;padding-left:18px !important;}
+</style>
+<section class="section" id="s01"><div class="wrap"><div class="kicker">01 / DISCOVER</div><h2>Background <span>기획 배경 및 추진 목적</span></h2>
+<p class="lead">채용 공고는 많아졌지만, 경력직이 맞는 공고를 고르고 지원을 준비하는 일은 여전히 손이 많이 갑니다. Career Hunter는 공고를 찾고, 내 경력과 맞는지 판단하고, 지원서를 준비하는 과정을 한 흐름으로 묶기 위해 기획했습니다.</p>
+<div class="grid g3"><article class="card"><span class="tag">01 · 탐색</span><h3>흩어진 공고, 제각각인 직무명</h3><p>같은 일을 AI PM, AI Consultant, AX 전략처럼 다른 이름으로 부르고, 공고는 여러 채용 사이트에 나뉘어 올라옵니다.</p></article>
+<article class="card"><span class="tag">02 · 판단</span><h3>경력과 공고를 맞춰 보는 수고</h3><p>필수 자격과 우대 조건, 내 경험이 어디까지 맞는지 공고마다 직접 읽고 비교해야 합니다.</p></article>
+<article class="card"><span class="tag">03 · 준비</span><h3>매번 처음부터 쓰는 지원서</h3><p>직무마다 강조할 경험이 달라 자기소개서를 다시 고쳐야 하고, 이 과정에서 사실과 다른 과장이 섞이기 쉽습니다.</p></article></div>
+<div class="callout"><strong>실제 사용 맥락 · 제작자의 이직 준비</strong>서비스 화면의 Career Profile에는 희망 직무 AI Consultant·AI PM·AX 전략, 경력직, 12년 이상, 서울, 연봉 협의 가능이 저장되어 있습니다. 직무명이 여러 개인 경력직 이직 준비를 첫 사용 사례로 삼았습니다.</div></div></section>
+
+<section class="section tint" id="market"><div class="wrap"><div class="kicker">01.1 / LANDSCAPE</div><h2>Benchmark <span>유사 서비스 및 차별화</span></h2>
+<p class="lead">서비스 유형에 따른 정성 비교입니다. 특정 서비스의 최신 기능을 조사한 결과는 아닙니다.</p>
+<div class="tablebox"><table><thead><tr><th>유형</th><th>주로 돕는 일</th><th>Career Hunter 설계 방향</th></tr></thead><tbody>
+<tr><td>채용 플랫폼</td><td>공고 검색, 지원 접수</td><td>여러 출처의 공고를 내 조건으로 모아 매일 브리핑</td></tr>
+<tr><td>헤드헌터</td><td>포지션 추천, 지원 전략 상담</td><td>추천 근거와 부족한 역량을 누구나 먼저 확인</td></tr>
+<tr><td>자소서 첨삭</td><td>문장 교정, 구성 조언</td><td>경험 확인 질문으로 사실에 근거한 문장 개선</td></tr>
+<tr><td>범용 LLM</td><td>자유로운 질문과 글쓰기</td><td>공고 데이터와 내 프로필을 결합한 직무별 분석</td></tr></tbody></table></div>
+<h3 class="sub">Positioning Map</h3><p class="lead">공고 탐색 범위와 지원 준비 지원 수준을 기준으로 잡은 정성적 위치입니다.</p>
+<div class="map"><svg viewBox="0 0 760 440" role="img" aria-label="공고 탐색 범위와 지원 준비 지원 수준에 따른 정성적 포지셔닝"><rect x="90" y="35" width="620" height="335" rx="12" fill="#f6f8fc"/><rect x="400" y="35" width="310" height="167.5" fill="#e4ebfa"/><path d="M400 35V370M90 202.5H710" stroke="#c9d3e3" stroke-dasharray="5 5"/><path d="M90 35V370H710M85 44L90 35L95 44M701 365L710 370L701 375" fill="none" stroke="#5f6d82" stroke-width="1.5"/>
+<g fill="#5f6d82" font-size="13"><text x="90" y="395">좁음</text><text x="710" y="395" text-anchor="end">넓음</text><text x="400" y="420" text-anchor="middle">공고 탐색 범위 →</text><text x="20" y="205" text-anchor="middle" transform="rotate(-90 20 205)">지원 준비 지원 수준 →</text><text x="102" y="54">높음</text><text x="102" y="357">낮음</text></g>
+<g fill="#5f6d82" font-size="15"><circle cx="610" cy="320" r="7"/><text x="596" y="325" text-anchor="end">채용 플랫폼</text><circle cx="215" cy="95" r="7"/><text x="229" y="100">헤드헌터</text><circle cx="185" cy="230" r="7"/><text x="199" y="235">자소서 첨삭</text><circle cx="270" cy="160" r="7"/><text x="284" y="165">범용 LLM</text></g>
+<circle cx="610" cy="88" r="18" fill="#315dc5" opacity=".15"/><circle cx="610" cy="88" r="9" fill="#315dc5"/><text x="591" y="84" text-anchor="end" font-size="20" font-weight="800" fill="#23479f">Career Hunter</text><text x="591" y="105" text-anchor="end" font-size="12" fill="#23479f">수집 + 매칭 근거 + 지원 코칭</text></svg>
+<p class="small">위치는 서비스 유형에 대한 설계 가설입니다. 개별 서비스의 기능이나 도구 연동에 따라 위치는 달라질 수 있습니다.</p></div></div></section>
+
+<section class="section" id="s02"><div class="wrap"><div class="kicker">02 / DEFINE</div><h2>Problem <span>As-is / To-be</span></h2>
+<p class="lead">여러 사이트와 문서를 오가던 이직 준비를 하나의 흐름으로 묶습니다.</p>
+<div class="tablebox"><table><thead><tr><th>단계</th><th>As-is</th><th>To-be</th></tr></thead><tbody>
+<tr><td>탐색</td><td>직무명마다 여러 사이트에서 따로 검색</td><td>Career Profile 한 번 입력, 직무명 묶음 검색</td></tr>
+<tr><td>판단</td><td>공고를 하나씩 읽고 경력과 직접 비교</td><td>적합도 예시 점수와 추천 근거, 부족한 역량</td></tr>
+<tr><td>분석</td><td>기업·직무 정보를 따로 찾아 정리</td><td>공식 출처 기반 직무 분석, 확인 필요 항목 구분</td></tr>
+<tr><td>준비</td><td>공고마다 자소서를 처음부터 수정</td><td>경험 확인 질문과 문장 개선 코칭</td></tr>
+<tr><td>지속</td><td>새 공고를 확인하려고 매일 재방문</td><td>조건에 맞는 신규 공고 이메일 알림</td></tr></tbody></table></div></div></section>
+
+<section class="section tint" id="s03"><div class="wrap"><div class="kicker">03 / UNDERSTAND</div><h2>Persona <span>실제 사용 맥락 기반 타깃 사용자</span></h2>
+<p class="lead">제작자의 실제 Career Profile을 핵심 사용 맥락으로 삼고, 같은 문제를 겪을 수 있는 사용자로 넓혀 정의했습니다.</p>
+<div class="grid g3"><article class="card"><span class="tag">PRIMARY · 실제 사용 맥락</span><h3>AI·AX 직무로 이직하는 경력직</h3><p><b>상황</b> 재직 중 이직 준비, AI PM·AI Consultant·AX 전략 공고를 함께 탐색</p><p><b>목표</b> 조건에 맞는 공고를 먼저 받아 보고 지원 우선순위 결정</p><p><b>장벽</b> 직무명이 제각각이고 공고가 여러 곳에 흩어짐</p><p><b>필요</b> 직무명 묶음 검색, 추천 근거, 부족 역량</p><p class="small">근거: Career Profile 화면(12년 이상 · 서울 · 협의 가능)</p></article>
+<article class="card"><span class="tag">PRIMARY · 검증 대상</span><h3>직무를 바꾸려는 경력직</h3><p><b>상황</b> 개발·운영이나 일반 기획에서 AI 직무로 전환 준비</p><p><b>목표</b> 기존 경험이 새 직무에서 통하는지 확인</p><p><b>장벽</b> 내 경험을 새 직무의 언어로 설명하기 어려움</p><p><b>필요</b> 요구 역량과 경험의 연결, 사실 기반 자소서 코칭</p></article>
+<article class="card"><span class="tag y">SECONDARY · 확장 대상</span><h3>신입·인턴 지원자</h3><p><b>상황</b> 시작 화면에서 신입·인턴을 고를 수 있음</p><p><b>목표</b> 지원 가능한 공고와 준비할 역량 파악</p><p><b>장벽</b> 경력 기반 매칭 근거가 적음</p><p><b>필요</b> 역량 중심 추천, 경험 정리 가이드</p></article></div>
+<p class="small" style="margin-top:16px">인터뷰나 이용 기록은 아직 없어 이름, 나이, 발언은 정하지 않았습니다. 두 번째와 세 번째 유형은 후속 사용자 조사 대상입니다.</p></div></section>
+
+<section class="section" id="s04"><div class="wrap"><div class="kicker">04 / PRIORITIZE</div><h2>Pain Points <span>사용자 불편 사항</span></h2>
+<p class="lead">우선순위는 설계 판단이며 사용자 조사로 검증하지 않았습니다.</p>
+<div class="grid g2"><article class="card"><span class="tag">P1</span><h3>맞는 공고를 찾는 데 시간이 든다</h3><p>직무명과 조건을 한 번 정하면 공고를 모아 브리핑합니다.</p></article>
+<article class="card"><span class="tag">P1</span><h3>내 경력과 맞는지 판단하기 어렵다</h3><p>추천 근거, 부족한 역량, 공고에서 확인되지 않은 정보를 나눠 보여 줍니다.</p></article>
+<article class="card"><span class="tag y">P2</span><h3>지원서를 매번 처음부터 쓴다</h3><p>직무별로 강조할 경험을 묻고 문장을 함께 다듬습니다.</p></article>
+<article class="card"><span class="tag y">P2</span><h3>새 공고를 놓친다</h3><p>조건에 맞는 신규 공고를 이메일로 알립니다.</p></article></div></div></section>
+
+<section class="section tint" id="s05"><div class="wrap"><div class="kicker">05 / HYPOTHESIZE</div><h2>Hypothesis <span>AI 헤드헌터의 필요성</span></h2>
+<p class="lead">검색 필터만으로는 공고가 내 경력과 왜 맞는지, 무엇을 보완해야 하는지 알기 어렵다는 가설에서 출발합니다. AI는 공고를 대신 고르지 않고, 판단에 필요한 근거를 정리하는 역할을 맡습니다.</p>
+<div class="grid g3"><article class="card"><h3>Collect</h3><p>허용된 API와 출처에서 공고를 모으고 중복을 지운 뒤 조건으로 거릅니다.</p></article><article class="card"><h3>Match</h3><p>직무·역량·경력·조건을 비교해 추천 근거와 부족한 역량을 정리합니다.</p></article><article class="card"><h3>Coach</h3><p>사용자의 실제 경험을 묻고, 그 답을 바탕으로 지원서 문장을 개선합니다.</p></article></div>
+<h3 class="sub">핵심 가설 및 검증 설계</h3>
+<div class="tablebox"><table><thead><tr><th>가설</th><th>비교 및 검증 방법</th><th>측정 지표</th></tr></thead><tbody>
+<tr><td>H1 직무명 묶음 검색은 탐색 시간을 줄인다.</td><td>채용 사이트 직접 검색 vs 맞춤 브리핑</td><td>관련 공고 5건을 찾는 시간, 놓친 공고 수</td></tr>
+<tr><td>H2 추천 근거와 부족 역량 표시는 지원 결정을 돕는다.</td><td>점수만 제공 vs 근거·부족 역량 포함</td><td>지원 결정 시간, 결정 확신도, 헤드헌터 판단과의 일치율</td></tr>
+<tr><td>H3 경험 확인 질문은 지원서를 사실적이고 구체적으로 만든다.</td><td>자유 첨삭 vs 질문 기반 코칭</td><td>역할·수치가 담긴 문장 비율, 사실과 다른 문장 수</td></tr>
+<tr><td>H4 신규 공고 알림은 재방문을 늘린다.</td><td>알림 신청자 vs 미신청자</td><td>7일 재방문율, 알림 클릭률</td></tr></tbody></table></div>
+<div class="callout"><strong>검증 원칙</strong>적합도 점수는 합격 확률이 아닙니다. AI는 사용자가 말하지 않은 경험을 지어내지 않으며, 공고의 필수 조건과 확인되지 않은 정보를 구분해 표시합니다.</div>
+<p class="small" style="margin-top:12px">모든 가설은 검증 예정이며 효과나 성과 수치는 아직 확보되지 않았습니다.</p></div></section>
+
+<section class="section" id="s06"><div class="wrap"><div class="kicker">06 / VALUE</div><h2>Value Proposition <span>핵심 제공 가치</span></h2><p class="lead">Find. Fit. Apply.</p>
+<div class="grid g3"><article class="card"><h3>Find</h3><p>흩어진 공고를 내 조건으로 모아 매일 브리핑</p></article><article class="card"><h3>Fit</h3><p>추천 근거와 부족한 역량으로 지원 여부 판단</p></article><article class="card"><h3>Apply</h3><p>경험 확인 질문과 문장 개선으로 지원서 준비</p></article></div></div></section>
+
+<section class="section tint" id="s07"><div class="wrap"><div class="kicker">07 / MAP</div><h2>User Journey <span>사용자 여정</span></h2><p class="lead">프로필 입력에서 신규 공고 알림까지의 핵심 여정입니다.</p>
+<div class="tablebox"><table><thead><tr><th>단계</th><th>사용자 행동</th><th>서비스 지원</th><th>화면</th></tr></thead><tbody>
+<tr><td>Set up</td><td>취업 유형·직무·경력·지역 입력</td><td>직무명 묶음 처리, 필수 입력 확인</td><td>시작 화면</td></tr>
+<tr><td>Search</td><td>맞춤 채용 찾기</td><td>공고 수집, 중복 제거, 조건 필터</td><td>진행 안내</td></tr>
+<tr><td>Review</td><td>채용 브리핑 확인</td><td>적합도 예시 점수, 추천 근거, 부족 역량</td><td>채용 브리핑</td></tr>
+<tr><td>Analyze</td><td>관심 공고 직무 분석</td><td>공식 출처 기반 요약, 확인 필요 표시</td><td>직무 분석</td></tr>
+<tr><td>Apply</td><td>자소서 초안 입력</td><td>경험 확인 질문, 문장 개선</td><td>자소서 코칭</td></tr>
+<tr><td>Return</td><td>알림을 받고 다시 방문</td><td>신규 공고 이메일, 저장된 프로필로 바로 검색</td><td>Career Profile</td></tr></tbody></table></div></div></section>
+
+<section class="section" id="s08"><div class="wrap"><div class="kicker">08 / ONBOARD</div><h2>Onboarding <span>초기 사용자 경험</span></h2><p class="lead">회원가입 전에도 조건만 넣으면 바로 검색할 수 있게 구성합니다.</p>
+<div class="grid g4"><article class="card"><h3>01 취업 유형</h3><p>신입 / 경력직 / 인턴</p></article><article class="card"><h3>02 희망 직무</h3><p>여러 직무명을 쉼표로 함께 입력</p></article><article class="card"><h3>03 경력·지역</h3><p>경력 구간과 희망 근무 지역, 원격 근무 포함</p></article><article class="card"><h3>04 맞춤 채용 찾기</h3><p>다시 방문하면 저장된 Career Profile로 한 번에 검색</p></article></div></div></section>
+
+<section class="section tint" id="s09"><div class="wrap"><div class="kicker">09 / BUILD</div><h2>Core Features <span>주요 기능</span></h2><p class="lead">네 개의 에이전트와 두 개의 사용자 기능으로 구성합니다.</p>
+<div class="grid g3"><article class="card"><span class="tag">AGENT</span><h3>Job Hunter</h3><p>허용된 API와 출처에서 공고 수집, 중복 제거</p></article><article class="card"><span class="tag">AGENT</span><h3>Job Matcher</h3><p>직무·역량·경력·조건 비교, 추천 근거와 부족 역량</p></article><article class="card"><span class="tag">AGENT</span><h3>Company Analyst</h3><p>공식 출처 기반 기업·직무 분석, 미확인 정보 구분</p></article><article class="card"><span class="tag">AGENT</span><h3>Apply Coach</h3><p>경험 확인 질문과 자기소개서 문장 개선</p></article><article class="card"><span class="tag y">USER</span><h3>Career Profile</h3><p>희망 조건 저장, 수정, 삭제</p></article><article class="card"><span class="tag y">USER</span><h3>Daily Alert</h3><p>수신 동의 기반 신규 공고 이메일</p></article></div></div></section>
+
+<style>
+.arch{display:grid;gap:12px;text-align:center}.arch .card{padding:18px}.arch .card p{margin:4px 0 0}.arrow{color:var(--blue);font-weight:800;font-size:15px}
+.pipe{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}.pipe span{padding:8px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:14px}.pipe b{align-self:center;color:var(--blue)}
+code{font:600 14px ui-monospace,Menlo,Consolas,monospace;color:var(--deep)}
+</style>
+<section class="section" id="architecture"><div class="wrap"><div class="kicker">09.1 / ENGINEERING</div><h2>Architecture <span>서비스 및 AI 처리 구조</span></h2><p class="lead">FastAPI 기반 에이전트 구조와 매일 실행되는 수집·알림 흐름입니다.</p>
+<div class="arch"><div class="card"><b>Next.js · Vercel</b><p>시작 화면 / Career Profile / 채용 브리핑 / 코칭</p></div><div class="arrow">↓ REST API</div>
+<div class="card"><b>FastAPI · Cloud Run</b><p>Jobs / Match / Coaching / Subscriptions</p></div><div class="arrow">↓ 수집 · 매칭 · 코칭</div>
+<div class="grid g3"><article class="card"><h3>Search API</h3><p>허용된 출처의 공고</p></article><article class="card"><h3>LLM API</h3><p>매칭 근거 · 직무 분석 · 코칭</p></article><article class="card"><h3>Cloud Scheduler</h3><p>매일 수집 · 알림 실행</p></article></div><div class="arrow">↓ 저장 및 전달</div>
+<div class="grid g3"><article class="card"><h3>Supabase DB</h3><p>profiles / jobs / job_matches</p></article><article class="card"><h3>Supabase DB</h3><p>coaching_reports / subscriptions</p></article><article class="card"><h3>Email</h3><p>신규 공고 알림 · 발송 이력</p></article></div></div>
+<h3 class="sub">Daily Pipeline</h3><div class="pipe"><span>Cloud Scheduler</span><b>→</b><span>인증된 내부 API</span><b>→</b><span>공고 수집</span><b>→</b><span>중복 제거</span><b>→</b><span>조건 필터</span><b>→</b><span>LLM 매칭</span><b>→</b><span>이메일 발송</span></div>
+<h3 class="sub">API / Database</h3><div class="tablebox"><table><thead><tr><th>Endpoint</th><th>역할</th><th>Table</th></tr></thead><tbody>
+<tr><td><code>POST /api/jobs/search</code></td><td>공고 탐색</td><td>jobs</td></tr><tr><td><code>POST /api/jobs/match</code></td><td>프로필 매칭</td><td>profiles, job_matches</td></tr><tr><td><code>POST /api/coaching/review</code></td><td>자소서 코칭</td><td>coaching_reports</td></tr><tr><td><code>POST /api/subscriptions</code></td><td>알림 동의</td><td>subscriptions</td></tr><tr><td><code>POST /internal/jobs/daily</code></td><td>정기 수집 및 발송</td><td>notifications</td></tr></tbody></table></div>
+<div class="callout"><strong>보안과 개인정보</strong>내부 API는 OIDC 토큰을 검증하고 중복 실행을 막으며 발송 이력을 남깁니다. 이력서 원문 저장은 최소화하고, 사용자별 접근 제어와 삭제 기능을 둡니다.</div></div></section>
+
+<section class="section tint" id="s10"><div class="wrap"><div class="kicker">10 / STORY</div><h2>Scenario <span>사용자 시나리오</span></h2><p class="lead">12년 차 기획자가 AI 직무로 이직을 준비하는 예시입니다.</p>
+<div class="grid g4"><article class="card"><h3>01 설정</h3><p>경력직, AI PM·AI Consultant·AX 전략, 서울을 입력</p></article><article class="card"><h3>02 발견</h3><p>채용 브리핑에서 추천 공고 3건과 근거 확인</p></article><article class="card"><h3>03 판단</h3><p>직무 분석에서 부족한 역량과 확인할 조건 파악</p></article><article class="card"><h3>04 준비</h3><p>코칭 질문에 답하며 자소서를 고치고 알림 신청</p></article></div></div></section>
+
+<style>
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 34px}.gallery figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.gallery img{width:100%;height:auto}.gallery figcaption{padding:12px 16px;border-top:1px solid var(--line);font-size:14px}.gallery figcaption span{color:var(--muted)}
+.proto{overflow:hidden;border:1px solid #c8d4ee;border-radius:24px;background:#fff}
+.proto-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:15px 22px;background:var(--soft)}
+.proto-body{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:600px}
+.aside{padding:24px;background:var(--tint);border-right:1px solid var(--line)}.aside h3{font-size:17px;margin-bottom:12px}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:6px}.steps button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:10px;background:none;text-align:left;color:var(--muted);font-weight:600}
+.steps i{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#e4ebfa;color:var(--deep);font-style:normal;font-size:13px;font-weight:800}
+.steps button[aria-current=step]{background:#fff;color:var(--ink);box-shadow:0 2px 10px #14243e12}.steps button[aria-current=step] i{background:var(--blue);color:#fff}.steps button.done i{background:var(--yl);color:var(--navy)}
+.aside .small{margin-top:18px}
+.app{width:100%;max-width:720px;margin:0 auto;padding:26px}
+.appbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:22px;border-bottom:1px solid var(--line)}.appbar .logo{font-size:17px}
+.app h3{font-size:26px;line-height:1.3;letter-spacing:-.04em}.app .yh{color:var(--blue);font-size:13px;font-weight:800;letter-spacing:.08em;margin-bottom:8px}
+.lbl{display:block;margin:16px 0 7px;font-size:14px;font-weight:700}
+.field{width:100%;min-height:48px;padding:11px 14px;border:1px solid #cfd8e6;border-radius:12px;background:#fff;font-size:16px}textarea.field{min-height:130px;resize:vertical;line-height:1.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:1px solid #cfd8e6;border-radius:12px;font-weight:600;cursor:pointer}.seg input{width:18px;height:18px;accent-color:var(--blue);margin:0}.seg label:has(input:checked){border-color:var(--blue);background:var(--soft);color:var(--deep)}
+.wide{width:100%;margin-top:20px}
+.note{margin-top:14px;padding:10px 13px;border-radius:9px;background:var(--soft);color:#3b5486;font-size:14px}
+.brief{padding:14px 16px;border-radius:12px;background:var(--soft);font-size:15px}
+.job{margin-top:12px;padding:18px;border:1px solid var(--line);border-radius:16px}.job .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.job h4{margin:2px 0 0;font-size:19px;letter-spacing:-.02em}
+.sc{text-align:right;flex:none}.sc b{display:block;font-size:26px;line-height:1;color:var(--blue)}.sc span{font-size:12px;color:var(--muted)}
+.why{display:grid;gap:4px;margin:12px 0 0;padding:0;list-style:none;font-size:15px}.why li{display:flex;gap:8px}.why em{flex:none;width:58px;font-style:normal;font-weight:700;font-size:13px;padding-top:2px}.ok em{color:var(--blue)}.gap em{color:#9a6a00}.unk em{color:var(--muted)}
+.job .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.job .btn{min-height:42px;padding:8px 14px;font-size:15px}
+.fit{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;margin-top:14px}.fit th,.fit td{padding:10px 12px;font-size:14px}.fit td:last-child{white-space:nowrap;font-weight:700}
+.fb{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}.fb li{padding:11px 13px;border-radius:10px;background:var(--tint);font-size:15px}.fb li b{margin-right:6px}.fb .y{background:#fff7d6}
+.q{margin-top:12px;padding:14px 16px;border:1px dashed #b9c8ea;border-radius:12px;font-size:15px}.q ol{margin:6px 0 0;padding-left:20px}
+.done-card{margin-top:16px;padding:20px;border-radius:16px;background:var(--soft)}
+@media(max-width:860px){.proto-body{grid-template-columns:1fr}.aside{border-right:0;border-bottom:1px solid var(--line);padding:14px}.aside h3,.aside .small{display:none}.steps{grid-template-columns:repeat(5,minmax(0,1fr))}.steps button{flex-direction:column;gap:4px;padding:6px 2px;font-size:12px;text-align:center}}
+@media(max-width:560px){.gallery,.row{grid-template-columns:1fr}.app{padding:16px}.app h3{font-size:22px}.steps button span{font-size:11px}}
+</style>
+<section class="section" id="s11"><div class="wrap"><div class="kicker">11 / DESIGN</div><h2>Prototype <span>화면 흐름</span></h2>
+<p class="lead">실제 서비스 흐름을 재구성한 인터랙티브 예시입니다. 공고, 점수, 코칭 내용은 모두 가상이며, 입력한 내용은 저장하거나 전송하지 않습니다.</p>
+<div class="proto"><div class="proto-head"><b>Career Hunter · Screen Flow</b><span class="tag">DEMO / SAMPLE DATA</span></div>
+<div class="proto-body"><aside class="aside"><h3>사용자 흐름</h3><ol class="steps" id="steps"></ol><p class="small">채용 브리핑부터 알림 신청까지는 아직 캡처가 없어 블루프린트에서 다시 그린 화면입니다.</p></aside>
+<div class="app"><div class="appbar"><span class="logo"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#315dc5"/><path d="M27.6 13.4A10 10 0 1 0 27.6 26.6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="29.5" cy="20" r="3" fill="#f9d96b"/></svg>Career Hunter</span><span class="small">Prototype</span></div><div id="panel" aria-live="polite"></div></div></div></div>
+<div class="grid g3" style="margin-top:22px"><article class="card"><h3>Primary</h3><p>#315DC5 · 핵심 버튼과 강조</p></article><article class="card"><h3>Accent</h3><p>#F9D96B · 로고의 점, 보완 표시</p></article><article class="card"><h3>Typography</h3><p>Pretendard / Noto Sans KR</p></article></div></div></section>
+
+<style>
+.bars{display:grid;gap:10px;margin-top:6px}.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px}.bar span{height:18px;border-radius:6px;background:#e4ebfa;overflow:hidden}.bar span i{display:block;height:100%;background:var(--blue);border-radius:6px}.bar b{text-align:right;color:var(--deep)}
+.big{font-size:34px;font-weight:800;letter-spacing:-.04em;color:var(--blue);line-height:1.1;margin:6px 0}
+</style>
+<section class="section tint" id="s12"><div class="wrap"><div class="kicker">12 / VALIDATE</div><h2>Validation &amp; KPI <span>검증 및 운영 지표</span></h2>
+<p class="lead">실제 운영 지표는 아직 없습니다. 아래는 7일 MVP와 이후 측정 계획입니다.</p>
+<div class="tablebox"><table><thead><tr><th>지표</th><th>측정 기준</th><th>관련 가설</th></tr></thead><tbody>
+<tr><td>프로필 완료율</td><td>검색 실행 / 시작 화면 방문</td><td>온보딩</td></tr><tr><td>추천 클릭률</td><td>공고 상세·직무 분석 열람 / 브리핑 조회</td><td>H1, H2</td></tr><tr><td>코칭 완료율</td><td>코칭 결과 확인 / 코칭 시작</td><td>H3</td></tr><tr><td>코칭 만족도</td><td>결과 화면 5점 척도 응답</td><td>H3</td></tr><tr><td>알림 신청률</td><td>수신 동의 / 브리핑 조회</td><td>H4</td></tr><tr><td>유료 전환</td><td>유료 구매 / 테스트 사용자</td><td>사용자 가설</td></tr></tbody></table></div>
+<h3 class="sub">MVP 개발 계획</h3><div class="tablebox"><table><thead><tr><th>Day</th><th>실행</th></tr></thead><tbody><tr><td>1</td><td>Blueprint 및 Prototype</td></tr><tr><td>2</td><td>공고 데이터 출처 확인 및 수집</td></tr><tr><td>3</td><td>직무 매칭 API</td></tr><tr><td>4</td><td>자소서 코칭 API</td></tr><tr><td>5</td><td>화면과 API 연동</td></tr><tr><td>6</td><td>Scheduler 및 이메일 테스트</td></tr><tr><td>7</td><td>배포 및 수요 검증</td></tr></tbody></table></div>
+<div class="grid g3" style="margin-top:20px"><article class="card"><h3>사용 기술</h3><div class="bars" id="budget"></div></article>
+<article class="card"><h3>사용자 가설</h3>
+  <p class="small"><b>프로필 등록</b> 완료 16명 이상 (80%)  </p>
+  <p><b>추천 공고 상세 조회</b> 10명 이상 (50%)  </p>
+  <p><b>추천 공고 적합도</b> 4.0점 이상 </p>
+  <p><b>AI 코칭 만족도</b> 4.0점 이상 </p>
+  <p>맞춤형 <b>알림 신청</b> 6명 이상 (30%)  </p>
+</article>
+<article class="card"><h3>MVP 검증 목표</h3>
+  <ul>
+    <li>테스트 사용자	20명 이상</li>
+    <li>프로필 등록 완료율	80% 이상</li>
+    <li>추천 공고 클릭률	50% 이상</li>
+    <li>추천 공고 적합도	4.0/5.0 이상</li>
+    <li>AI 코칭 만족도	4.0/5.0 이상</li>
+    <li>맞춤형 알림 신청률	30% 이상</ul> 
+</article></div>
+<div class="callout">
+  <strong>Next steps</strong>채용 API 접근 권한과 상업적 이용 조건 확인 · LLM 모델 선정 · 결제 연동 · 헤드헌터 판단과 매칭 결과 비교 · 신입·인턴 확장
+</div>
+</div></section></main>
+
+<style>footer{padding:42px 0;background:var(--navy);color:#fff}footer p{margin-top:6px;color:#b7c6e6;font-size:14px}footer a{color:#fff}</style>
+<footer><div class="wrap"><strong>Career Hunter.</strong><p>Find. Fit. Apply.</p><p>ZEROFOUND STUDIO · Product Blueprint · 2026.12</p><p><a href="#cover">맨 위로 ↑</a></p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B=[['Vercel',30],['LLM API',25],['검색 API',20],['Superbase',10],['Cloud Run',10],['E-mail',.4],['Scheduler',.1]];
+$('#budget').innerHTML=B.map(([n,v])=>`<div class="bar"><span style="all:unset">${n}</span><span><i style="width:${v}%"></i></span><b>${v}%</b></div>`).join('');
+const JOBS=[
+ {co:'가상 기업 A',role:'AI Product Manager',loc:'서울 강남 · 경력 10년 이상',s:92,ok:['AI 서비스 기획과 PoC 경험','제품 책임자(PO)로 팀 리딩'],gap:['B2B SaaS 도메인 경험'],unk:['연봉 범위 비공개'],
+  req:[['AI 서비스 기획·출시','AI Agent 기획, 학습 플랫폼 리뉴얼','충족'],['데이터 기반 의사결정','학습 로그·VOC 분석','충족'],['B2B SaaS 운영','프로필에서 확인 안 됨','보완'],['영어 커뮤니케이션','공고에 수준 언급 없음','확인 필요']]},
+ {co:'가상 기업 B',role:'AX 전략 컨설턴트',loc:'서울 여의도 · 경력 8년 이상',s:87,ok:['업무 프로세스 분석과 자동화 범위 정의','클라우드 전환 프로젝트'],gap:['금융권 프로젝트 경험'],unk:['출장 빈도'],
+  req:[['As-is/To-be 분석','HR 업무 자동화 과제 정의','충족'],['PoC 설계·효과 검증','PoC 수행, 검증 지표 설계','충족'],['금융 도메인','프로필에서 확인 안 됨','보완'],['상주 근무 여부','공고에 표기 없음','확인 필요']]},
+ {co:'가상 기업 C',role:'AI Consultant',loc:'서울 성수 · 경력 7년 이상',s:81,ok:['LLM·RAG 구조 이해','이해관계자 조율'],gap:['고객사 대상 발표 사례'],unk:['재택 근무 여부'],
+  req:[['LLM·RAG 이해','RAG 기반 챗봇 구현','충족'],['고객 요구사항 분석','현업 요구 정의 경험','충족'],['프리세일즈 발표','프로필에서 확인 안 됨','보완'],['근무 형태','공고에 표기 없음','확인 필요']]}];
+const S={step:0,max:0,job:0,type:'경력직',role:'AI Consultant, AI PM, AX 전략',career:'12년 이상',region:'서울',draft:'AI 서비스 기획 경험이 많고 다양한 프로젝트를 성공적으로 이끌었습니다. 귀사에서도 열심히 하겠습니다.',fb:null,mail:'',freq:'매일 아침',sent:false};
+const LAB=['프로필','채용 브리핑','직무 분석','자소서 코칭','알림 신청'];
+function coach(t){
+ const r=[],v=t.trim();
+ if(!v)return[['y','먼저 경험이나 자기소개서 초안을 적어 주세요.']];
+ r.push(/\d/.test(v)?['','<b>성과 수치</b> 숫자로 된 결과가 들어 있습니다.']:['y','<b>성과 수치</b> 기간, 규모, 개선 폭 같은 숫자를 하나 넣어 보세요.']);
+ r.push(/(이끌|설계|주도|리딩|구축|정의|맡|직접)/.test(v)?['','<b>내 역할</b> 직접 맡은 일이 드러납니다.']:['y','<b>내 역할</b> 팀의 성과와 내가 맡은 일을 나눠 적어 보세요.']);
+ const vague=['열심히','다양한','성공적','많고','최선'].filter(w=>v.includes(w));
+ r.push(vague.length?['y',`<b>추상적인 표현</b> ‘${vague.join('’, ‘')}’ 대신 실제로 한 일을 적어 보세요.`]:['','<b>추상적인 표현</b> 구체적인 문장 위주입니다.']);
+ const j=JOBS[S.job];r.push(v.includes(j.role)||v.includes(j.co)?['','<b>지원 동기</b> 지원 직무나 회사를 언급했습니다.']:['y',`<b>지원 동기</b> 왜 ‘${j.role}’인지 한 문장으로 이어 보세요.`]);
+ return r}
+const P=[
+()=>`<p class="yh">YOUR AI HEADHUNTER</p><h3>당신에게 맞는 기회,<br>먼저 찾아드립니다.</h3>
+<form id="f1"><span class="lbl" id="tl">어떤 취업을 준비하고 있나요?</span><div class="seg" role="radiogroup" aria-labelledby="tl">${['신입','경력직','인턴'].map(x=>`<label><input type="radio" name="type" value="${x}" ${S.type===x?'checked':''}>${x}</label>`).join('')}</div>
+<label class="lbl" for="role">희망 직무</label><input class="field" id="role" required value="${esc(S.role)}" placeholder="예: AI PM, AX 전략, 서비스 기획">
+<div class="row"><div><label class="lbl" for="career">경력</label><select class="field" id="career">${['1~3년','4~7년','8~11년','12년 이상'].map(x=>`<option ${S.career===x?'selected':''}>${x}</option>`).join('')}</select></div><div><label class="lbl" for="region">희망 근무 지역</label><input class="field" id="region" value="${esc(S.region)}" placeholder="예: 서울, 경기, 원격근무"></div></div>
+<button class="btn wide">맞춤 채용 찾기</button></form><p class="note">시작 화면을 재구성했습니다. 어떤 값을 넣어도 같은 가상 공고 3건이 나옵니다.</p>`,
+()=>`<p class="yh">나의 채용 브리핑</p><h3>추천 공고 3건</h3><p class="brief">${esc(S.type)} · ${esc(S.role)} · ${esc(S.career)} · ${esc(S.region)} 조건으로 찾은 예시 결과입니다.</p>
+${JOBS.map((j,i)=>`<div class="job"><div class="hd"><div><span class="small">${j.co} · ${j.loc}</span><h4>${j.role}</h4></div><div class="sc"><b>${j.s}</b><span>예시 적합도</span></div></div>
+<ul class="why">${j.ok.map(x=>`<li class="ok"><em>맞는 점</em>${x}</li>`).join('')}${j.gap.map(x=>`<li class="gap"><em>보완</em>${x}</li>`).join('')}${j.unk.map(x=>`<li class="unk"><em>미확인</em>${x}</li>`).join('')}</ul>
+<div class="act"><button class="btn ghost" data-an="${i}">직무 분석</button><button class="btn" data-co="${i}">자소서 코칭</button></div></div>`).join('')}<p class="note">적합도는 설명용 예시이며 합격 확률이 아닙니다.</p>`,
+()=>{const j=JOBS[S.job];return `<p class="yh">직무 분석</p><h3>${j.role}<br><span class="small">${j.co} · ${j.loc}</span></h3>
+<table class="fit"><thead><tr><th>공고의 요구 역량</th><th>내 프로필 근거</th><th>판단</th></tr></thead><tbody>${j.req.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td style="color:${r[2]==='충족'?'#315dc5':r[2]==='보완'?'#9a6a00':'#5f6d82'}">${r[2]}</td></tr>`).join('')}</tbody></table>
+<div class="q"><b>지원 전략</b><br>충족한 두 역량은 역할과 결과로 증명하고, ‘보완’ 항목은 관련 경험이 있는지 먼저 확인하세요. ‘확인 필요’는 지원 전에 채용 담당자에게 묻는 편이 안전합니다.</div>
+<div class="act" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><button class="btn ghost" data-go="1">브리핑으로</button><button class="btn" data-co="${S.job}">이 공고로 자소서 코칭</button></div>`},
+()=>{const j=JOBS[S.job];return `<p class="yh">자소서 코칭</p><h3>${j.role} 지원서 다듬기</h3>
+<div class="q"><b>먼저 확인할 질문</b><ol><li>${j.ok[0]}에서 내가 직접 결정한 일은 무엇이었나요?</li><li>그 결과를 숫자로 말할 수 있나요? (기간, 규모, 개선 폭)</li><li>‘${j.gap[0]}’과 가까운 경험이 있나요? 없다면 없다고 적어도 됩니다.</li></ol></div>
+<label class="lbl" for="draft">자기소개서 또는 경험</label><textarea class="field" id="draft">${esc(S.draft)}</textarea>
+<button class="btn wide" id="rev">코칭 받기</button>${S.fb?`<ul class="fb">${S.fb.map(x=>`<li class="${x[0]}">${x[1]}</li>`).join('')}</ul><p class="note">규칙으로 만든 예시 피드백입니다. 실제 AI 분석은 연결되어 있지 않으며, 적지 않은 경험을 대신 지어내지 않습니다.</p><button class="btn ghost wide" data-go="4">신규 공고 알림 받기</button>`:''}`},
+()=>S.sent?`<p class="yh">신규 공고 알림</p><h3>신청을 마쳤습니다</h3><div class="done-card"><span class="tag">DEMO</span><p style="margin-top:10px">${esc(S.mail)} 주소로 ${esc(S.freq)} 새 공고를 보내는 흐름의 예시입니다. 실제로 저장하거나 발송하지 않았습니다.</p></div><button class="btn ghost wide" data-go="0">처음부터 다시 보기</button>`
+:`<p class="yh">신규 공고 알림</p><h3>조건에 맞는 새 공고를<br>이메일로 받아 보세요</h3>
+<form id="f5"><label class="lbl" for="mail">이메일</label><input class="field" id="mail" type="email" required placeholder="name@example.com" value="${esc(S.mail)}">
+<label class="lbl" for="freq">받는 주기</label><select class="field" id="freq">${['매일 아침','주 1회 월요일'].map(x=>`<option ${S.freq===x?'selected':''}>${x}</option>`).join('')}</select>
+<label class="seg" style="margin-top:16px"><label><input type="checkbox" id="ok" required>알림 수신과 프로필 저장에 동의합니다</label></label>
+<button class="btn wide">알림 신청</button></form><p class="note">수신 동의는 언제든 해지할 수 있게 설계합니다. 이 데모는 입력값을 저장하지 않습니다.</p>`];
+function go(n){S.step=n;S.max=Math.max(S.max,n);draw();$('#panel').querySelector('h3')?.scrollIntoView({block:'nearest'})}
+function draw(){
+ $('#steps').innerHTML=LAB.map((x,i)=>`<li><button type="button" data-go="${i}" ${i===S.step?'aria-current="step"':''} class="${i<S.step||(S.sent&&i===4)?'done':''}" ${i>S.max?'disabled':''}><i>${i+1}</i><span>${x}</span></button></li>`).join('');
+ $('#panel').innerHTML=P[S.step]();
+ const f1=$('#f1');if(f1)f1.onsubmit=e=>{e.preventDefault();S.type=f1.type.value;S.role=$('#role').value.trim()||S.role;S.career=$('#career').value;S.region=$('#region').value.trim();go(1)};
+ const f5=$('#f5');if(f5)f5.onsubmit=e=>{e.preventDefault();S.mail=$('#mail').value;S.freq=$('#freq').value;S.sent=true;draw()};
+ const rv=$('#rev');if(rv)rv.onclick=()=>{S.draft=$('#draft').value;S.fb=coach(S.draft);draw()};
+}
+document.querySelector('.proto').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.go){if(+d.go===0&&S.sent){S.sent=false;S.fb=null}go(+d.go)}else if(d.an){S.job=+d.an;go(2)}else if(d.co){S.job=+d.co;S.fb=null;go(3)}});
+draw();
+
+const nav=$('#bp-nav'),toggle=$('.bp-toggle'),header=$('.top'),triggers=[...nav.querySelectorAll('.bp-trigger')],links=[...nav.querySelectorAll('a')];
+const closeGroups=x=>triggers.forEach(b=>{if(b!==x){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true}});
+const closeMobile=()=>{nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false')};
+triggers.forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';closeGroups();if(!o){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false}}));
+toggle.addEventListener('click',()=>{const o=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(o));if(!o)closeGroups()});
+links.forEach(a=>a.addEventListener('click',()=>{closeGroups();closeMobile();offset()}));
+document.addEventListener('click',e=>{if(!header.contains(e.target)){closeGroups();closeMobile()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=triggers.find(b=>b.getAttribute('aria-expanded')==='true');if(b){closeGroups();b.focus()}else if(nav.classList.contains('is-open')){closeMobile();toggle.focus()}}});
+const offset=()=>document.documentElement.style.scrollPaddingTop=(header.offsetHeight+16)+'px';
+const active=()=>{const y=header.offsetHeight+35;let cur=null;for(const s of document.querySelectorAll('main section[id]'))if(s.getBoundingClientRect().top<=y)cur=s.id;if(scrollY+innerHeight>=document.documentElement.scrollHeight-3)cur='s12';
+ links.forEach(a=>{const on=a.hash==='#'+cur;a.classList.toggle('active',on);on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});
+ triggers.forEach(b=>b.classList.toggle('is-current',!!document.getElementById(b.getAttribute('aria-controls')).querySelector('.active')))};
+addEventListener('scroll',active,{passive:true});addEventListener('resize',()=>{closeGroups();closeMobile();offset();active()});offset();active();
+}
+</script></body></html>

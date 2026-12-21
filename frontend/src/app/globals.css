@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
   color-scheme: light;
@@ -701,9 +702,11 @@ textarea {
 ================================== */
 
 .coaching-page {
-  max-width: 760px;
+  width: 100%;
+  max-width: 720px;
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 32px 24px 60px;
+  padding: 0 24px;
 }
 
 .coach-container {
@@ -1352,7 +1355,7 @@ textarea {
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 0 24px;
   box-sizing: border-box;
 }
 
@@ -1367,8 +1370,10 @@ textarea {
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
   gap: 16px;
-  padding-bottom: 20px;
+  padding: 24px 0;
   border-bottom: 1px solid #e5e7eb;
 }
 
@@ -1631,7 +1636,7 @@ textarea {
   padding: 16px;
   border: none;
   border-radius: 8px;
-  background: #172b49;
+  background: var(--primary);
   color: #ffffff;
   font-size: 15px;
   font-weight: 600;
@@ -1640,7 +1645,7 @@ textarea {
 }
 
 .career-search-button:hover {
-  background: #243b5a;
+  background:  var(--primary-hover);
 }
 
 /* 비회원 회원가입 유도 카드 */
@@ -1977,7 +1982,7 @@ textarea {
   max-width: 720px;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 24px;
+  padding: 0 24px;
   box-sizing: border-box;
 }
 
@@ -2252,4 +2257,40 @@ textarea {
   .match-donut-inner span {
     font-size: 10px;
   }
+}
+
+/* Markdown */
+
+/* Markdown Code Block */
+.prose pre {
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px 24px;
+  font-family: "Consolas", monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+/* JSON Payload */
+.prose pre code.language-json {
+  background: transparent;
+  color: #1e3a5f;
+  font-size: inherit;
+  padding: 0;
+}
+
+/* 일반 인라인 코드 */
+.prose :not(pre) > code {
+  color: #2563eb;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.prose code::before,
+.prose code::after {
+  content: none;
 }

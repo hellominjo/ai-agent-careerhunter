@@ -85,7 +85,7 @@ export default function LoginPage() {
       <Link href="/">
        <h1 className="login-brand">
           <img
-            src="/icon.svg"
+            src="/images/icon.svg"
             alt=""
             width={32}
             height={32}

@@ -21,7 +21,7 @@ export default function Header() {
 
       <Link href="/" className="career-brand">
         <img
-          src="/icon.svg"
+          src="/images/icon.svg"
           alt=""
           width={32}
           height={32}

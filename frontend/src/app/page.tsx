@@ -134,6 +134,10 @@ export default function Home() {
 
       await signOut();
 
+      sessionStorage.removeItem("career_profile");
+      sessionStorage.removeItem("selected_job");
+      sessionStorage.removeItem("career_match_result");
+
       router.replace("/login");
 
     } catch {
@@ -143,7 +147,6 @@ export default function Home() {
     }
 
   };
-
 
   if (loading || checking) {
 
