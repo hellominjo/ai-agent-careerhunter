@@ -20,7 +20,9 @@ import type {
 export default function CoachingPage() {
 
   const router = useRouter();
-  const { id } = useParams<{ id: string }>();
+
+  const params = useParams<{ id: string }>();
+  const id = params?.id;
 
   const [profile, setProfile] =
     useState<CareerProfile | null>(null);
