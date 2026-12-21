@@ -13,7 +13,6 @@ import type { ReactNode } from "react";
 
 const DOCUMENTS = [
   "prd",
-  "requirements",
   "architecture",
   "validation",
 ];
